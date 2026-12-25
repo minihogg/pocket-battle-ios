@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="stylesheet" href="/assets/uni.710c5874.css">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>宝可梦对战助手</title>
+  <meta name="theme-color" content="#1b2a4a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="对战助手" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/pwa/apple-touch-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/pwa/icon-192.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <script>
+    // 仅 PWA（HTTPS / localhost）注册离线缓存；安卓壳内置 WebView 与开发环境不注册，避免缓存旧包
+    (function () {
+      if (!('serviceWorker' in navigator)) return
+      // 只在标准 http(s) 下注册：iOS 原生壳（capacitor://）与安卓壳 WebView 不注册，避免缓存旧包或自定义协议报错
+      var isHttp = location.protocol === 'https:' || location.protocol === 'http:'
+      if (!isHttp) return
+      var isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+      var isAndroidWebView = /Android/i.test(navigator.userAgent) && /; wv\)/i.test(navigator.userAgent)
+      if (!(location.protocol === 'https:' || isLocal) || isAndroidWebView) return
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(function (reg) {
+          reg.update()
+        }).catch(function (e) { console.warn('SW register failed', e) })
+      })
+    })()
+  </script>
+  <script type="module" crossorigin src="/assets/index-BFU5nkYL.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-By0P1pUo.css">
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

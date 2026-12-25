@@ -1,0 +1,17 @@
+{
+  "name": "pocket-battle-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "宝可梦对战助手 iOS 壳（Capacitor），把 H5 产物装进原生 App，供爱思助手自签安装",
+  "scripts": {
+    "sync:www": "node ../tools/sync-ios-www.mjs",
+    "cap:sync": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.7.2",
+    "@capacitor/ios": "8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

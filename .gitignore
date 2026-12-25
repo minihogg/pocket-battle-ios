@@ -1,0 +1,8 @@
+node_modules/
+ios/App/build/
+ios/App/App/public/
+ios/DerivedData/
+ios/App/App.xcodeproj/xcuserdata/
+ios/App/App.xcworkspace/xcuserdata/
+.DS_Store
+*.ipa

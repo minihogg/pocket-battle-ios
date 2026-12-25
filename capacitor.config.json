@@ -1,0 +1,8 @@
+{
+  "appId": "com.pocketbattle.assistant",
+  "appName": "宝可梦对战助手",
+  "webDir": "www",
+  "ios": {
+    "backgroundColor": "#f5f6f8"
+  }
+}
